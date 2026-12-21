@@ -20,7 +20,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#050
 </style>
 </head>
 <body>
-<div id="home"><h1>STAR STRIKE</h1><p>Choose how you want to play</p><button id="a">Play Alone</button><button class="s" id="f">Play with Friends</button><button class="s" id="o">Play Online</button><a href="#privacy" style="color:#8aa;font-size:14px;margin-top:6px">Privacy Policy</a></div>
+<div id="home"><h1>STAR STRIKE</h1><p>Choose how you want to play</p><button id="a">Play Alone</button><button class="s" id="f">Play with Friends</button><button class="s" id="o">Play Online</button><a href="#privacy" style="color:#8aa;font-size:14px;margin-top:6px">Privacy Policy</a><span style="opacity:.45;font-size:12px">version 5 (fixed)</span></div>
 <div id="pvbox" class="hide" style="position:absolute;inset:0;z-index:5;background:#05060f;overflow:auto;padding:24px;box-sizing:border-box"><h2>Privacy Policy</h2><p>Star Strike does not collect, sell or share personal information, and it has no accounts, ads or tracking. Your high score and settings are saved only on your own device.</p><p>Online multiplayer connects two players directly through a free third-party connection service (PeerJS). Only game data such as ship positions and scores is exchanged, and nothing is stored by the game.</p><p>Contact: via the GitHub profile onixprime012-ai. Last updated: December 2026.</p><button id="pvx">Close</button></div>
 <iframe id="fr" class="hide" allow="autoplay"></iframe>
 <script type="text/plain" id="solo"><!DOCTYPE html>
@@ -52,7 +52,7 @@ button{background:var(--acc);color:#001018;border:0;border-radius:12px;font-size
 <body>
 <div id="wrap">
 <canvas id="c"></canvas>
-<button id="nuke" class="hide">NUKE</button><button id="pz">⏸</button><button id="mt">🔊</button><div id="hud"><span id="sc">Score 0</span><span id="wv">Wave 1</span><span id="cb" style="color:#ffd24a"></span><span id="lv">♥♥♥</span></div>
+<button id="nuke" class="hide">NUKE</button><button id="pz">II</button><button id="mt">🔊</button><div id="hud"><span id="sc">Score 0</span><span id="wv">Wave 1</span><span id="cb" style="color:#ffd24a"></span><span id="lv">♥♥♥</span></div>
 <div id="menu"><h1>STAR STRIKE</h1><p id="msg">Drag to fly, your ship fires automatically. Chain kills for combo multipliers, pick an upgrade after every wave, charge the NUKE button with kills to wipe the screen, and survive the boss on every 5th wave. Power-ups: ★ triple shot, ◆ shield, ♥ extra life, ✸ nuke charge. Best score unlocks new ship colors!</p><p id="best"></p><button id="go">Play</button><button id="share" class="hide" style="background:#7c5cff;color:#fff;font-size:17px;padding:10px 28px">Share my score</button><button id="skin" style="background:#101a33;color:#46f0ff;border:2px solid #46f0ff;font-size:16px;padding:8px 24px">Ship: Cyan</button><a href="#" id="bk" style="color:#8aa;font-size:15px">Back to main menu</a></div>
 <div id="upg" class="hide"></div>
 </div>
@@ -133,7 +133,7 @@ ctx.fillStyle='#ff5c7a';ctx.shadowColor='#ff5c7a';eb.forEach(b=>{ctx.beginPath()
 en.forEach(e=>{if(e.boss){drawBoss(e);return}ctx.fillStyle=e.ru?'#ffee3d':e.max>1?'#b36bff':'#ff6b4a';ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.moveTo(e.x-e.r,e.y-e.r*.6);ctx.lineTo(e.x+e.r,e.y-e.r*.6);ctx.lineTo(e.x,e.y+e.r);ctx.closePath();ctx.fill();if(e.max>1){ctx.fillStyle='#fff';ctx.fillRect(e.x-e.r,e.y-e.r-6,e.r*2*e.hp/e.max,3)}});
 ctx.fillStyle='#7dff9a';ctx.shadowColor='#7dff9a';ctx.font='24px system-ui';ctx.textAlign='center';pu.forEach(u=>{const k=u.k||'T';ctx.fillStyle={T:'#ffe66b',S:'#4aa8ff',H:'#ff5c7a',N:'#ff3d6e'}[k];ctx.shadowColor=ctx.fillStyle;ctx.fillText({T:'★',S:'◆',H:'♥',N:'✸'}[k],u.x,u.y+8)});
 pt.forEach(q=>{ctx.globalAlpha=Math.max(0,q.l/.6);ctx.fillStyle=q.c;ctx.fillRect(q.x,q.y,3,3)});ctx.globalAlpha=1;
-ctx.shadowBlur=0;ctx.font='bold 16px system-ui';ctx.textAlign='center';ft.forEach(f=>{ctx.globalAlpha=Math.min(1,f.l*2);ctx.fillStyle=f.c;ctx.fillText(f.t,f.x,f.y)});ctx.globalAlpha=1;if(state==='play')drawShip();
+ctx.shadowBlur=0;ctx.font='bold 16px system-ui';ctx.textAlign='center';ft.forEach(f=>{ctx.globalAlpha=Math.min(1,f.l*2);ctx.fillStyle=f.c;ctx.fillText(f.t,f.x,f.y)});ctx.globalAlpha=1;if(state==='play'||state==='pause')drawShip();
 ctx.shadowBlur=0;if(flash>0){ctx.fillStyle='rgba(255,60,90,'+flash+')';ctx.fillRect(0,0,W,H)}ctx.restore()}
 let last=performance.now();
 function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(state==='play')update(dt);else if(p){pt.forEach(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt});pt=pt.filter(q=>q.l>0)}draw();if(state==='pause'){ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('PAUSED',W/2,H/2)}requestAnimationFrame(loop)}
@@ -254,7 +254,7 @@ document.getElementById('bk').onclick=e=>{e.preventDefault();parent.postMessage(
 </html>
 </script>
 <script>
-const $=id=>document.getElementById(id),get=id=>$(id).textContent.replace(/<\\\/script>/g,'</script>');
+const $=id=>document.getElementById(id),get=id=>$(id).textContent.replace(/<\\\/script>/g,'<\/script>');
 function go(src){const f=$('fr');f.srcdoc=src;f.classList.remove('hide');$('home').classList.add('hide')}
 $('a').onclick=()=>go(get('solo'));
 $('f').onclick=()=>go(get('coop').replace('<head>','<head><script>window.__m="friend"<\/script>'));
